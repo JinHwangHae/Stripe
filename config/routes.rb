@@ -10,5 +10,12 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "home#index"
+  
+  # Authentication routes
+  get "signin", to: "authentication#signin"
+  post "signin", to: "authentication#create_session"
+  get "signup", to: "authentication#signup"
+  post "signup", to: "authentication#create_user"
+  delete "signout", to: "authentication#destroy_session"
 end
