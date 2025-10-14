@@ -18,4 +18,9 @@ Rails.application.routes.draw do
   get "signup", to: "authentication#signup"
   post "signup", to: "authentication#create_user"
   delete "signout", to: "authentication#destroy_session"
+  
+  # Dashboard and payment routes
+  get "dashboard", to: "dashboard#index"
+  post "create_payment_intent", to: "payments#create_intent"
+  get "confirm_payment", to: "payments#confirm"
 end

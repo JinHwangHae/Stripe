@@ -10,7 +10,7 @@ class AuthenticationController < ApplicationController
     
     if @user&.authenticate(params[:password])
       session[:user_id] = @user.id
-      redirect_to root_path, notice: "Signed in successfully!"
+      redirect_to dashboard_path, notice: "Signed in successfully!"
     else
       flash.now[:alert] = "Invalid email or password"
       render :signin, status: :unprocessable_entity
@@ -26,7 +26,7 @@ class AuthenticationController < ApplicationController
     
     if @user.save
       session[:user_id] = @user.id
-      redirect_to root_path, notice: "Account created successfully!"
+      redirect_to dashboard_path, notice: "Account created successfully!"
     else
       render :signup, status: :unprocessable_entity
     end
