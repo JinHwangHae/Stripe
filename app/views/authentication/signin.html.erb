@@ -3,6 +3,12 @@
     <h1>Sign In</h1>
     
     <%= form_with url: signin_path, method: :post, local: true do |form| %>
+      <% if flash[:alert] %>
+        <div class="error-messages">
+          <p><%= flash[:alert] %></p>
+        </div>
+      <% end %>
+      
       <div class="form-group">
         <%= form.label :email, "Email" %>
         <%= form.email_field :email, required: true, class: "form-control" %>
@@ -108,5 +114,28 @@
 
 .auth-links a:hover {
   text-decoration: underline;
+}
+
+.error-messages {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  border: 1px solid #f5c6cb;
+}
+
+.error-messages h3 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+}
+
+.error-messages ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.error-messages li {
+  margin-bottom: 5px;
 }
 </style>
